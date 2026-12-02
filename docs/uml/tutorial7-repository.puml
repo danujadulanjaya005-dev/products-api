@@ -1,0 +1,39 @@
+@startuml
+title Tutorial 7 - Controller / Service / Repository layers
+
+class ProductController {
+  - productService : ProductService
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : DigitalProduct) : Product
+  + deleteProduct(id : Long) : void
+}
+
+class ProductService {
+  - repository : ProductRepository
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : Product) : Product
+  + deleteProduct(id : Long) : void
+}
+
+interface ProductRepository {
+  + findAll() : List<Product>
+  + findById(id : Long) : Optional<Product>
+  + save(product : Product) : Product
+  + delete(id : Long) : void
+}
+
+class InMemoryProductRepository {
+  - store : Map<Long, Product>
+  - nextId : Long
+}
+
+' <|.. realisation (implements): DASHED with hollow triangle
+ProductRepository <|.. InMemoryProductRepository
+
+' ..> dependency (uses): DOTTED with open arrowhead
+ProductController ..> ProductService
+ProductService ..> ProductRepository
+
+@enduml
